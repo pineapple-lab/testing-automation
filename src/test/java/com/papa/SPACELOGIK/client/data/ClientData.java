@@ -9,16 +9,19 @@ import lombok.Getter;
 @Builder(toBuilder = true)
 
 public class ClientData {
-    public static String[] industryCollection = {"Accounting","Consulting/Professional Services","Insurance","Legal"
+    public static String[] industryCollection = {"Accounting","Consulting/ Professional Services","Insurance","Legal"
     ,"Marketing & Advertising","Medical","Sales Offices","Technology"};
 
     public static String[] salutationCollection = {"Mr.","Mrs.","Ms.","Miss"
             ,"Dr."};
+    public final String TEXT_TOAST_SUCCESS_CLIENT_DRAFT = "Client saved as draft successfully.";
     private static SpacelogikDataGenerator data = new SpacelogikDataGenerator();
     public static final String DEFAULT_NAME = data.firstName();
     public static final String DEFAULT_LAST_NAME = data.lastName();
     public static final String DEFAULT_DOMAIN = "pineapple-lab";
     public static final String DEFAULT_TLD = ".com";
+    public final String password = "Pickle30";
+    public final String address = "Dallas North Tollway, Dallas, TX, USA";
     private String companyName;
     private String name;
     private String lastName;

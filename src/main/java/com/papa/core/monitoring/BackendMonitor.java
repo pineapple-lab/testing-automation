@@ -5,6 +5,7 @@ import com.microsoft.playwright.PlaywrightException;
 import com.microsoft.playwright.Request;
 import com.microsoft.playwright.Response;
 import com.papa.core.config.ConfigReader;
+import com.papa.core.util.TestContext;
 
 import java.util.Collections;
 import java.util.List;
@@ -46,9 +47,11 @@ public class BackendMonitor {
 
     public void assertNoErrors() {
         if (errors.isEmpty()) return;
+        String hint = TestContext.reproduceHint();
         throw new AssertionError(
                 "Se detectaron " + errors.size() + " error(es) de backend/red:\n - "
-                        + String.join("\n - ", errors));
+                        + String.join("\n - ", errors)
+                        + (hint.isEmpty() ? "" : "\n" + hint));
     }
 
     // ---------- Listeners ----------
@@ -74,6 +77,7 @@ public class BackendMonitor {
         System.err.println("\n⚠️ BACKEND [" + status + "] " + method + " " + url);
         System.err.println("Tipo de contenido: " + (contentType != null ? contentType : "N/A"));
         System.err.println("Respuesta: " + body);
+        printReproduceHint();
         System.err.println("-----------------------------------\n");
     }
 
@@ -88,7 +92,15 @@ public class BackendMonitor {
         errors.add("[RED] " + detail);
 
         System.err.println("\n🔌 FALLO DE RED " + detail);
+        printReproduceHint();
         System.err.println("-----------------------------------\n");
+    }
+
+    private static void printReproduceHint() {
+        String hint = TestContext.reproduceHint();
+        if (!hint.isEmpty()) {
+            System.err.println(hint);
+        }
     }
 
     private static String readBody(Response response) {

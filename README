@@ -1,0 +1,38 @@
+Plataforma de pruebas automatizadas
+
+Framework de pruebas end-to-end en Java con Playwright, JUnit 5 y Allure.
+
+Requisitos
+JDK 22
+Maven
+Navegadores de Playwright (se descargan en la primera ejecución)
+Ejecutar los tests
+
+Todos los tests:
+
+bash
+mvn test
+
+Una clase:
+
+bash
+mvn test -Dtest=ClientTest
+
+Un test puntual:
+
+bash
+mvn test -Dtest=ClientTest#testCreateDraftClientSuccess
+
+Reproducir un test fallido
+
+Cuando un test falla, o cuando el monitor de backend detecta un error, el último renglón del mensaje trae el comando listo para copiar:
+
+Ejemplo:: mvn test -Dtest=ClientTest#testCreateDraftClientSuccess -Dseed=1796135025808
+
+Reportes
+
+Los pasos de cada acción quedan registrados con @Step y se pueden ver en el reporte de Allure.
+
+Para ver reporte de allure ejecutar uno de estos dos comandos:
+1-allure serve target/allure-results
+2-pom.xml: mvn allure:serve

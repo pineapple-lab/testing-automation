@@ -17,7 +17,7 @@ public class ClientPO {
     private final static String INPUT_COMPANYNAME = "input[placeholder='Company name']";
     private final static String SELECT_INDUSTRY = "//div[text()='Select']";
     private static String SELECT_INDUSTRY_OPTION (String industry){
-        return "//div[text()='"+industry+"']";
+        return "//p[text()='"+industry+"']/..";
     }
     private final static String INPUT_NAME = "input[placeholder='Enter tenant name']";
     private final static String INPUT_LAST_NAME = "input[placeholder='Enter tenant last name']";
@@ -91,7 +91,7 @@ public class ClientPO {
         action.type(INPUT_PHONE, phone);
     }
     public void inputAdress(String adress){
-        action.type(INPUT_ADRESS, adress);
+        action.typeSlowly(INPUT_ADRESS, adress);
     }
     public void clickButtonContinueAndSave(){
         action.click(BUTTON_SAVE_AND_CONTINUE);
@@ -104,5 +104,8 @@ public class ClientPO {
     }
     public void pressEnter(){
         kb.press("Enter");
+    }
+    public void pressSpace(){
+        kb.press("Space");
     }
 }

@@ -102,4 +102,14 @@ public class ElementActions {
     public void pressKey(String tecla){
         getPage().keyboard().press(tecla);
     }
+    @Step("Pegar '{text}' en el elemento: '{selector}'")
+    public void paste(String selector, String text){
+        getPage().locator(selector).focus();
+        getPage().keyboard().insertText(text);
+    }
+    @Step("Escribir tecla a tecla '{text}' en el elemento: '{selector}'")
+    public void typeSlowly(String selector, String text) {
+        getPage().locator(selector).pressSequentially(text,
+                new Locator.PressSequentiallyOptions().setDelay(80));
+    }
 }

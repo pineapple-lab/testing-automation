@@ -1,10 +1,6 @@
 package com.papa.SPACELOGIK.client.task;
-
-import com.microsoft.playwright.Keyboard;
 import com.papa.SPACELOGIK.client.data.ClientData;
 import com.papa.SPACELOGIK.client.pom.ClientPO;
-
-import java.lang.foreign.PaddingLayout;
 
 public class ClientTask {
     ClientPO po = new ClientPO();
@@ -36,11 +32,13 @@ public class ClientTask {
         po.inputMobile(client.getMobile());
         po.inputPhone(client.getPhone());
         po.inputAdress(adress);
+        po.pressSpace();
         po.pressDownArrow();
         po.pressEnter();
     }
     public void createClientDrafSucessfully(ClientData client, String pathAsset, String password, String address){
         goCorporateAccountCreateForm();
+        po.clickButtonContinue();
         fillStep1FormCreateCorporateAccount(client, pathAsset);
         po.clickButtonContinue();
         fillStep2FormCreateCorporateAccount(client, password, address);

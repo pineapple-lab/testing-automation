@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-public class ExecutionUtils {
+public class ManageErrors {
 
     private static final String PROJECT_PACKAGE = "com.papa";
     private static final String HELPERS_PACKAGE = "com.papa.core.action.";

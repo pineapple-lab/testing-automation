@@ -4,7 +4,7 @@ import com.papa.CMS.auth.task.AuthTask;
 import com.papa.CMS.config.CMSConfig;
 import com.papa.core.browser.instance.PlaywrightManager;
 import com.papa.core.util.ConsoleMessage;
-import com.papa.core.util.ExecutionUtils;
+import com.papa.core.util.ManageErrors;
 import com.papa.core.verification.CustomAssertions;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -14,7 +14,7 @@ public class BaseTest {
 
     protected static String URL;
     protected ConsoleMessage console;
-    protected ExecutionUtils run;
+    protected ManageErrors run;
     protected AuthData authData;
     protected AuthTask authTask;
     protected CustomAssertions assertions;
@@ -23,7 +23,7 @@ public class BaseTest {
         PlaywrightManager.initBrowser();
         URL = CMSConfig.getUrl() + "/login";
         console = new ConsoleMessage();
-        run = new ExecutionUtils();
+        run = new ManageErrors();
         authData = new AuthData();
         authTask = new AuthTask();
         assertions = new CustomAssertions();

@@ -6,7 +6,7 @@ import com.papa.SPACELOGIK.auth.task.AuthTask;
 import com.papa.SPACELOGIK.config.SPACELOGIKConfig;
 import com.papa.core.browser.instance.PlaywrightManager;
 import com.papa.core.util.ConsoleMessage;
-import com.papa.core.util.ExecutionUtils;
+import com.papa.core.util.ManageErrors;
 import com.papa.core.util.TestContext;
 import com.papa.core.verification.CustomAssertions;
 import org.junit.jupiter.api.AfterEach;
@@ -17,10 +17,10 @@ public class BaseTest {
 
     protected static String URL;
     protected ConsoleMessage console;
-    protected ExecutionUtils utils;
+    protected ManageErrors utils;
     protected AuthData authData;
     protected AuthTask authTask;
-    protected ExecutionUtils run;
+    protected ManageErrors run;
     protected CustomAssertions assertion;
     protected SpacelogikDataGenerator data;
     protected ToastTask toast;
@@ -30,10 +30,10 @@ public class BaseTest {
 
         URL = SPACELOGIKConfig.getUrl() + "/login";
         console = new ConsoleMessage();
-        utils = new ExecutionUtils();
+        utils = new ManageErrors();
         authData = new AuthData();
         authTask = new AuthTask();
-        run = new ExecutionUtils();
+        run = new ManageErrors();
         assertion = new CustomAssertions();
         console.messageStartTest(testInfo.getDisplayName());
         toast = new ToastTask();

@@ -16,7 +16,7 @@ public class CreateGuruTest extends BaseTest {
     @Tag("regresion")
     public void testCreateGuruTransactionSuccess(){
         int quantityCreate = 1;
-        run.runSafely(()->{
+        errors.runSafely(()->{
             authTask.enterSystem(URL);
             authTask.fillFormLoginAndEnter(authData.emailReCompanie, authData.password);
             for (int i = 1; i<=quantityCreate; i++) {
@@ -36,7 +36,7 @@ public class CreateGuruTest extends BaseTest {
     @Tag("regresion")
     public void testCreateGuruConstructionSuccess(){
         int quantityCreate = 1;
-        run.runSafely(()->{
+        errors.runSafely(()->{
             authTask.enterSystem(URL);
             authTask.fillFormLoginAndEnter(authData.emailReCompanie, authData.password);
             for (int i = 1; i<=quantityCreate; i++) {
@@ -56,7 +56,7 @@ public class CreateGuruTest extends BaseTest {
     @Tag("regresion")
     public void testCreateGuruWorkplaceSuccess(){
         int quantityCreate = 1;
-        run.runSafely(()->{
+        errors.runSafely(()->{
             authTask.enterSystem(URL);
             authTask.fillFormLoginAndEnter(authData.emailReCompanie, authData.password);
             for (int i = 1; i<=quantityCreate; i++) {
@@ -76,7 +76,7 @@ public class CreateGuruTest extends BaseTest {
     @Tag("regresion")
     public void testCreateGuruAssistantSuccess(){
         int quantityCreate = 1;
-        run.runSafely(()->{
+        errors.runSafely(()->{
             authTask.enterSystem(URL);
             authTask.fillFormLoginAndEnter(authData.emailReCompanie, authData.password);
             for (int i = 1; i<=quantityCreate; i++) {

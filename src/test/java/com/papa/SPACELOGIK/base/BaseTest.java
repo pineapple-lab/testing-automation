@@ -20,7 +20,7 @@ public class BaseTest {
     protected ManageErrors utils;
     protected AuthData authData;
     protected AuthTask authTask;
-    protected ManageErrors run;
+    protected ManageErrors errors;
     protected CustomAssertions assertion;
     protected SpacelogikDataGenerator data;
     protected ToastTask toast;
@@ -33,7 +33,7 @@ public class BaseTest {
         utils = new ManageErrors();
         authData = new AuthData();
         authTask = new AuthTask();
-        run = new ManageErrors();
+        errors = new ManageErrors();
         assertion = new CustomAssertions();
         console.messageStartTest(testInfo.getDisplayName());
         toast = new ToastTask();

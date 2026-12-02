@@ -1,4 +1,4 @@
-package com.papa.SPACELOGIK.toast;
+package com.papa.SPACELOGIK.toast.pom;
 
 import com.papa.core.action.ElementActions;
 

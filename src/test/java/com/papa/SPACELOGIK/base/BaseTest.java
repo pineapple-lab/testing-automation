@@ -1,5 +1,5 @@
 package com.papa.SPACELOGIK.base;
-import com.papa.SPACELOGIK.toast.ToastTask;
+import com.papa.SPACELOGIK.toast.task.ToastTask;
 import com.papa.core.util.GeneratorData;
 import com.papa.SPACELOGIK.auth.data.AuthData;
 import com.papa.SPACELOGIK.auth.task.AuthTask;

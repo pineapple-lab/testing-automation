@@ -1,24 +1,21 @@
 package com.papa.SPACELOGIK.client.task;
 import com.papa.SPACELOGIK.client.data.ClientData;
 import com.papa.SPACELOGIK.client.pom.ClientPO;
+import com.papa.SPACELOGIK.uploadPhoto.task.UploadPhotoTask;
 
 public class ClientTask {
     ClientPO po = new ClientPO();
+    UploadPhotoTask taskPhoto = new UploadPhotoTask();
 
     public void goCorporateAccountCreateForm(){
         po.clickButtonNewClient();
         po.clickCorporateAccount();
     }
-    public void uploadImage(String pathAsset){
-        po.clickButtonOpenUploadPhotoModal();
-        po.inputImage(pathAsset);
-        po.clickSavePhoto();
-    }
     public void fillStep1FormCreateCorporateAccount(ClientData client, String pathAsset){
         po.inputCompanyName(client.getCompanyName());
         po.clickSelectIndustry();
         po.clickOptionIndustry(client.getIndustry());
-        uploadImage(pathAsset);
+        taskPhoto.uploadImage(pathAsset);
     }
     public void fillStep2FormCreateCorporateAccount(ClientData client, String password, String adress){
         po.inputNameClient(client.getName());

@@ -11,9 +11,6 @@ public class ClientPO {
     private final static String BUTTON_CONTINUE = "//button[text()='Continue']";
     private final static String BUTTON_SAVE_AND_CONTINUE = "//button[text()='Save and continue']";
     private final static String BUTTON_CREATE_CLIENT = "//button[text()='Create client']";
-    private final static String BUTTON_UPLOADPHOTO_OPEN = "//button[text()='Edit']";
-    private final static String INPUT_PHOTO = "input[name='filepond']";
-    private final static String BUTTON_PHOTO_SAVE = "//button[text()='Upload']";
     private final static String INPUT_COMPANYNAME = "input[placeholder='Company name']";
     private final static String SELECT_INDUSTRY = "//div[text()='Select']";
     private static String SELECT_INDUSTRY_OPTION (String industry){
@@ -42,15 +39,7 @@ public class ClientPO {
     public void clickButtonContinue(){
         action.click(BUTTON_CONTINUE);
     }
-    public void clickButtonOpenUploadPhotoModal(){
-        action.click(BUTTON_UPLOADPHOTO_OPEN);
-    }
-    public void inputImage(String filePath){
-        action.uploadFile(INPUT_PHOTO, filePath);
-    }
-    public void clickSavePhoto(){
-        action.click(BUTTON_PHOTO_SAVE);
-    }
+
     public void inputCompanyName(String companyName){
         action.type(INPUT_COMPANYNAME, companyName);
     }

@@ -33,6 +33,8 @@ public class CreateGuruPO {
     private static final String BUTTON_REMOVE_IMAGE = "button.delete";
     private static final String POPUP_SUCCESSFULLY = ".ReactModal__Content.modal";
     private static final String BUTTON_MODALSUCCESS_OK= "//button[normalize-space()='Ok']";
+
+
     private String GURU_SKILL (String guruEmail){
         return "//*[@title='"+guruEmail+"']/preceding-sibling::*[@data-field='skill_sets'] //span[text()]";
     }
@@ -105,4 +107,6 @@ public class CreateGuruPO {
     public String getGuruSkill(String guruEmail){
       return actions.getText(GURU_SKILL(guruEmail));
     }
+
+
 }

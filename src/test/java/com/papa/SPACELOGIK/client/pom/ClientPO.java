@@ -29,6 +29,7 @@ public class ClientPO {
     private final static String INPUT_MOBILE = "//label[text()='Mobile*']/..//input";
     private final static String INPUT_PHONE = "//label[text()='Phone*']/..//input";
     private final static String INPUT_ADRESS = "input[placeholder='Address']";
+    private final static String CARD_CLIENT = ".represented-tenants-cards-grid-container > div:nth-of-type(1)";
 
     public void clickButtonNewClient(){
         action.click(BUTTON_NEW_CLIENT);
@@ -96,5 +97,8 @@ public class ClientPO {
     }
     public void pressSpace(){
         kb.press("Space");
+    }
+    public void clickCardClient(){
+        action.click(CARD_CLIENT);
     }
 }

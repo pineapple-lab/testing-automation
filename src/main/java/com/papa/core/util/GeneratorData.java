@@ -67,9 +67,8 @@ public class GeneratorData {
         }
 
         /** Valor de rango tipo "1_49" -> número aleatorio dentro del rango. */
-        public String randomFromRange(String range) {
-            String[] parts = range.split("_");
-            return String.valueOf(randomInt(Integer.parseInt(parts[0]), Integer.parseInt(parts[1])));
+        public String randomNumberFromRange(int min, int max) {
+            return String.valueOf(randomInt(min, max));
         }
 
         private void requireNotEmpty(int size) {

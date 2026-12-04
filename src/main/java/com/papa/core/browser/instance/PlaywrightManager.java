@@ -4,6 +4,7 @@ import com.papa.core.config.ConfigReader;
 import com.papa.core.browser.factory.BrowserFactory;
 import com.papa.core.browser.factory.BrowserType;
 import com.papa.core.monitoring.BackendMonitor;
+import com.papa.core.reporting.AllureMetadata;
 
 public class PlaywrightManager {
     private static final ThreadLocal<Playwright> PLAYWRIGHT_THREAD_LOCAL = new ThreadLocal<>();
@@ -12,6 +13,7 @@ public class PlaywrightManager {
     private static final ThreadLocal<Page> PAGE_THREAD_LOCAL = new ThreadLocal<>();
 
     public static void initBrowser(){
+        AllureMetadata.write();
         String browserTypeStr = ConfigReader.getProperty("browser");
         if(browserTypeStr == null){
             browserTypeStr = "CHROMIUM";
@@ -23,9 +25,15 @@ public class PlaywrightManager {
         Browser browser = BrowserFactory.getBrowser(playwright, type);
         BROWSER_THREAD_LOCAL.set(browser);
 
-        int width = Integer.parseInt(ConfigReader.getProperty("viewport.width"));
-        int height = Integer.parseInt(ConfigReader.getProperty("viewport.height"));
-        BrowserContext context = browser.newContext(new Browser.NewContextOptions().setViewportSize(width, height));
+        Browser.NewContextOptions contextOptions = new Browser.NewContextOptions();
+        if (BrowserFactory.shouldMaximize()) {
+            contextOptions.setViewportSize(null); // el viewport sigue al tamaño real de la ventana
+        } else {
+            int width = Integer.parseInt(ConfigReader.getProperty("viewport.width"));
+            int height = Integer.parseInt(ConfigReader.getProperty("viewport.height"));
+            contextOptions.setViewportSize(width, height);
+        }
+        BrowserContext context = browser.newContext(contextOptions);
         CONTEXT_THREAD_LOCAL.set(context);
         if (Boolean.parseBoolean(ConfigReader.getProperty("monitor.backend"))) {
             BackendMonitor.attach(context);

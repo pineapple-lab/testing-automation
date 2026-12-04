@@ -112,4 +112,8 @@ public class ElementActions {
         getPage().locator(selector).pressSequentially(text,
                 new Locator.PressSequentiallyOptions().setDelay(80));
     }
+    @Step("Hacer click (forzado) en el elemento:'{selector}'")
+    public void clickForce(String selector){
+        getPage().locator(selector).click(new Locator.ClickOptions().setForce(true));
+    }
 }

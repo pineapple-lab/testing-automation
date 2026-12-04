@@ -6,7 +6,11 @@ import com.papa.SPACELOGIK.uploadPhoto.task.UploadPhotoTask;
 public class ClientTask {
     ClientPO po = new ClientPO();
     UploadPhotoTask taskPhoto = new UploadPhotoTask();
-
+    public void goInternalClientView(){
+        po.waitClientCard();
+        po.waitTimeOut(5);
+        po.clickCardClient();
+    }
     public void goCorporateAccountCreateForm(){
         po.clickButtonNewClient();
         po.clickCorporateAccount();

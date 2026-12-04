@@ -1,9 +1,13 @@
 package com.papa.SPACELOGIK.locations.pom;
 
 import com.papa.core.action.ElementActions;
+import com.papa.core.action.KeyboardActions;
+import com.papa.core.action.WaitActions;
 
 public class LocationPO {
     ElementActions actions = new ElementActions();
+    WaitActions wait = new WaitActions();
+    KeyboardActions kb = new KeyboardActions();
     private final static String BUTTON_NEW_LOCATION = "//button[text()='New location']";
     private final static String INPUT_NAME_LOCATION = "input[placeholder = 'Name this location']";
     private final static String RADIOBUTTON_REPLACE = ".selected-lease-option";
@@ -17,17 +21,25 @@ public class LocationPO {
     private final static String INPUT_CURRENTRSF = "input[placeholder = 'Estimated RSF']";
     private final static String INPUT_ANTICIPATEDRSF  = "input[placeholder = 'RSF']";
     private final static String CALENDAR_EXPIRATION_OPEN = "//p[contains(.,'lease expiration date')]/following-sibling::div//button";
-    private final static String CALENDAR_EXPIRATION_OPTION = "//button[text()='3']";
+    private static String CALENDAR_EXPIRATION_OPTION(String day){
+        return "//button[text()='"+day+"']";
+    }
     private final static String CALENDAR_OCCUPATION_OPEN = "//p[contains(.,'occupation date')]/following-sibling::div//button";
-    private final static String CALENDAR_OCCUPATION_OPTION = "//button[text()='3']";
+    private static String CALENDAR_OCCUPATION_OPTION(String day){
+        return "//button[text()='"+day+"']";
+    }
     private final static String INPUT_ATOCCUPANCY = "//p[contains(.,'At occupancy')]/following-sibling::div/input[@id='inputNumber']";
     private final static String INPUT_STARTINGYEAR2 = "//p[contains(.,'year 2')]/following-sibling::div/input[@id='inputNumber']";
     private final static String INPUT_STARTINGYEAR3 = "//p[contains(.,'year 3')]/following-sibling::div/input[@id='inputNumber']";
     private final static String INPUT_STARTINGYEAR4 = "//p[contains(.,'year 4')]/following-sibling::div/input[@id='inputNumber']";
     private final static String INPUT_STARTINGYEAR5 = "//p[contains(.,'year 5')]/following-sibling::div/input[@id='inputNumber']";
     private final static String INPUT_STARTINGYEAR6 = "//p[contains(.,'year 6')]/following-sibling::div/input[@id='inputNumber']";
-    private final static String SELECT_CONSTRUCTION_OTPION = "//h3[contains(.,'Construction')]/../following-sibling::div//span[@data-index='0' and contains(@class,'MuiSlider-markActive')]";
-    private final static String SELECT_FURNITURE_OPTION = "//h3[contains(.,'Furniture')]/../following-sibling::div//span[@data-index='0' and contains(@class,'MuiSlider-markActive')]";
+    private static String SELECT_CONSTRUCTION_OTPION(String construction){
+        return "//h3[contains(.,'Construction')]/../following-sibling::div//span[@data-index='"+construction+"' and contains(@class,'MuiSlider-mark') and not(contains(@class,'MuiSlider-markLabel'))]";
+    }
+    private static String SELECT_FURNITURE_OPTION(String furniture){
+        return "//h3[contains(.,'Construction')]/../following-sibling::div//span[@data-index='"+furniture+"' and contains(@class,'MuiSlider-mark') and not(contains(@class,'MuiSlider-markLabel'))]";
+    }
     private final static String INPUT_ANNUALINCREASES = "//h3[contains(.,'Annual')]/../following-sibling::div/input[@id='inputNumber']";
     private final static String INPUT_DISCOUNTRATE = "//h3[contains(.,'Discount')]/../following-sibling::div/input[@id='inputNumber']";
     private final static String BUTTON_SAVE_LOCATION = "//button[text()='Save location ']";
@@ -71,14 +83,14 @@ public class LocationPO {
     public void clickOpenExpirationCalendar(){
         actions.click(CALENDAR_EXPIRATION_OPEN);
     }
-    public void clickExpirationCalendarOption(){
-        actions.click(CALENDAR_EXPIRATION_OPTION);
+    public void clickExpirationCalendarOption(String day){
+        actions.click(CALENDAR_EXPIRATION_OPTION(day));
     }
     public void clickOpenOccupationCalendar(){
         actions.click(CALENDAR_OCCUPATION_OPEN);
     }
-    public void clickOccupationCalendarOption(){
-        actions.click(CALENDAR_OCCUPATION_OPTION);
+    public void clickOccupationCalendarOption(String day){
+        actions.click(CALENDAR_OCCUPATION_OPTION(day));
     }
     public void inputAtOccupancy(String atOccupancy){
         actions.type(INPUT_ATOCCUPANCY, atOccupancy);
@@ -98,11 +110,11 @@ public class LocationPO {
     public void inputStartingYear6(String year6){
         actions.type(INPUT_STARTINGYEAR6, year6);
     }
-    public void clickConstructionOption(){
-        actions.click(SELECT_CONSTRUCTION_OTPION);
+    public void clickConstructionOption(String construction){
+        actions.clickForce(SELECT_CONSTRUCTION_OTPION(construction));
     }
-    public void clickFurnitureOption(){
-        actions.click(SELECT_FURNITURE_OPTION);
+    public void clickFurnitureOption(String furniture){
+        actions.clickForce(SELECT_FURNITURE_OPTION(furniture));
     }
     public void inputAnnualIncreases(String annualIncreases){
         actions.type(INPUT_ANNUALINCREASES, annualIncreases);
@@ -112,6 +124,27 @@ public class LocationPO {
     }
     public void clickSaveLocation(){
         actions.click(BUTTON_SAVE_LOCATION);
+    }
+    public void waitTimeOut(int time){
+        wait.waitSeconds(time);
+    }
+    public void pressDownArrow(){
+        kb.press("ArrowDown");
+    }
+    public void pressEnter(){
+        kb.press("Enter");
+    }
+    public void pressSpace(){
+        kb.press("Space");
+    }
+    public void pressTab(){
+        kb.press("Tab");
+    }
+    public void waitCalendarOccupationDay(String day){
+        wait.waitForEnabled(CALENDAR_OCCUPATION_OPTION(day));
+    }
+    public void waitCalendarExpirationDay(String day){
+        wait.waitForEnabled(CALENDAR_EXPIRATION_OPTION(day));
     }
 }
 

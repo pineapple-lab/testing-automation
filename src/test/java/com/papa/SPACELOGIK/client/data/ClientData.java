@@ -1,7 +1,6 @@
 package com.papa.SPACELOGIK.client.data;
 
 import com.papa.SPACELOGIK.base.SpacelogikDataGenerator;
-import com.papa.SPACELOGIK.guru.data.CreateGuruData;
 import lombok.Builder;
 import lombok.Getter;
 

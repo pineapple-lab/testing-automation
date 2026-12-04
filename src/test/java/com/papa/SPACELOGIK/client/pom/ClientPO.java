@@ -2,9 +2,11 @@ package com.papa.SPACELOGIK.client.pom;
 
 import com.papa.core.action.ElementActions;
 import com.papa.core.action.KeyboardActions;
+import com.papa.core.action.WaitActions;
 
 public class ClientPO {
     ElementActions action = new ElementActions();
+    WaitActions wait = new WaitActions();
     KeyboardActions kb = new KeyboardActions();
     private final static String BUTTON_NEW_CLIENT = ".generic-button.medium.primary.icon-left";
     private final static String RADIOBUTTON_OPTION_CORPORATEACCOUNT ="//h3[text()='Corporate account']/../../..";
@@ -100,5 +102,11 @@ public class ClientPO {
     }
     public void clickCardClient(){
         action.click(CARD_CLIENT);
+    }
+    public void waitClientCard(){
+        wait.waitForEnabled(CARD_CLIENT);
+    }
+    public void waitTimeOut(int time){
+        wait.waitSeconds(time);
     }
 }

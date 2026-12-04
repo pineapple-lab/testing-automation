@@ -9,7 +9,7 @@ public class AssignGuruPO {
     private static final String BUTTON_ASSIGN_WORKPLACEGURU = "//p[text()='Workplace Guru']/../..//button";
     private static final String BUTTON_ASSIGN_TRANSACTIONASSISTANT = "//p[text()='Transaction Assistant']/../..//button";
     private static final String BUTTON_ASSIGN_ASSISTANT = "//p[text()='Assistant']/../..//button";
-    private static final String BUTTON_CONFIRM_ASSIGN_GURU = "//div[@role='rowgroup']/div[1]//button[text()='Assign']";
+    private static final String BUTTON_CONFIRM_ASSIGN_GURU = "//div[@role='rowgroup']/div[2]//button[text()='Assign']";
     private static final String BUTTON_DELETE_ASSIGN_GURU = ".generic-button.delete";
     private static String BUTTON_REPLEACE_GURU (String rol){
         return "//p[text()='"+rol+"']/../..//button[text()='Replace Guru']";

@@ -1,53 +1,54 @@
 package com.papa.SPACELOGIK.locations.task;
 
 import com.papa.SPACELOGIK.client.pom.ClientPO;
-import com.papa.SPACELOGIK.guru.pom.AssignGuruPO;
-import com.papa.SPACELOGIK.guru.pom.CreateGuruPO;
 import com.papa.SPACELOGIK.guru.task.AssignGuruTask;
+import com.papa.SPACELOGIK.locations.data.LocationData;
 import com.papa.SPACELOGIK.locations.pom.LocationPO;
 import com.papa.SPACELOGIK.uploadPhoto.task.UploadPhotoTask;
 
 public class LocationTask {
     LocationPO poLocation = new LocationPO();
-    ClientPO poClient = new ClientPO();
     AssignGuruTask  taskAssignGuru = new AssignGuruTask();
-    UploadPhotoTask taskPhoto = new UploadPhotoTask();
     public void goNewLocationForm(){
-        poClient.clickCardClient();
         poLocation.clickNewLocationButton();
     }
-    public void fillFormLocationStep1(){
-        poLocation.inputNameLocation();
+    public void fillFormLocationStep1(LocationData data){
+        poLocation.inputNameLocation(data.getCompanyName());
         poLocation.clickSelectMapCenter();
         poLocation.clickMapCenterOption();
         poLocation.clickSelectFrom();
         poLocation.clickSelectFromOption();
-        poLocation.inputAddress();
-        taskPhoto.uploadImage();
+        poLocation.inputAddress(data.address);
+        poLocation.pressDownArrow();
+        poLocation.pressEnter();
     }
-    public void fillFormLocationStep2(){
-        poLocation.inputCurrentrsf();
-        poLocation.inputAnticipatedRsf();
+    public void fillFormLocationStep2(LocationData data){
+        poLocation.inputCurrentrsf(data.getRsf());
+        poLocation.inputAnticipatedRsf(data.getRsf());
         poLocation.clickOpenExpirationCalendar();
-        poLocation.clickExpirationCalendarOption();
+        poLocation.waitCalendarExpirationDay(data.getExpirationDate());
+        poLocation.clickExpirationCalendarOption(data.getExpirationDate());
+        poLocation.waitTimeOut(2);
         poLocation.clickOpenOccupationCalendar();
-        poLocation.clickOccupationCalendarOption();
-        poLocation.inputAtOccupancy();
+        poLocation.waitCalendarOccupationDay(data.getOccupationDate());
+        poLocation.clickOccupationCalendarOption(data.getOccupationDate());
+        poLocation.inputAtOccupancy(data.getAtOccupancy());
+        poLocation.pressTab();
     }
-    public void fillFormLocationStep3(){
-        poLocation.clickConstructionOption();
-        poLocation.clickFurnitureOption();
-        poLocation.inputAnnualIncreases();
-        poLocation.inputDiscountRate();
+    public void fillFormLocationStep3(LocationData data){
+        poLocation.clickConstructionOption(data.getConstructionQuality());
+        poLocation.clickFurnitureOption(data.getFurnitureQuality());
+        poLocation.inputAnnualIncreases(data.getAnnualIncreases());
+        poLocation.inputDiscountRate(data.getDiscountRate());
     }
 
-    public void createLocation(){
+    public void createLocation(LocationData data){
         goNewLocationForm();
-        fillFormLocationStep1();
+        fillFormLocationStep1(data);
         poLocation.clickContinue();
-        fillFormLocationStep2();
+        fillFormLocationStep2(data);
         poLocation.clickContinue();
-        fillFormLocationStep3();
+        fillFormLocationStep3(data);
         poLocation.clickContinue();
         taskAssignGuru.assignAllGuruRol();
         poLocation.clickSaveLocation();

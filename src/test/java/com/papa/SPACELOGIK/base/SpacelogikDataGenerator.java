@@ -44,6 +44,24 @@ public class SpacelogikDataGenerator {
         return gen.randomFilePath(MEDIA_IDS,
                 PathUtils.getAbsolutePath(PathUtils.RELATIVE_IMAGE_PATH), ".jpg");
     }
+    public String rsf(){
+        return gen.randomNumberFromRange(10000,30000);
+    }
+    public String atOccupancy(){
+        return gen.randomNumberFromRange(1,28);
+    }
+    public String calendarDay(){
+        return gen.randomNumberFromRange(1,28);
+    }
+    public String number(){
+        return gen.randomNumberFromRange(1,10);
+    }
+    public String construction(){
+        return gen.randomNumberFromRange(0,3);
+    }
+    public String furniture(){
+        return gen.randomNumberFromRange(0,3);
+    }
     public int randomIndex(int from, int size){
         return gen.randomIndexFrom(from, size);
     }

@@ -40,7 +40,6 @@ public class ClientTask {
         po.inputMobile(client.getMobile());
         po.inputPhone(client.getPhone());
         po.inputAdress(adress);
-        po.pressSpace();
         po.pressDownArrow();
         po.pressEnter();
     }

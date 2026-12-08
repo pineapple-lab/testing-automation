@@ -33,8 +33,8 @@ public class LocationData {
                 .discountRate(data.number())
                 .constructionQuality(data.construction())
                 .furnitureQuality(data.furniture())
-                .expirationDate(data.calendarDay())
-                .occupationDate(data.calendarDay())
+                .expirationDate(data.expirationDay())
+                .occupationDate(data.occupationDay())
                 .image(data.image());
     }
 }

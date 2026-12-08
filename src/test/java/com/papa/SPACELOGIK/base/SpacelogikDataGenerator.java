@@ -50,7 +50,10 @@ public class SpacelogikDataGenerator {
     public String atOccupancy(){
         return gen.randomNumberFromRange(1,28);
     }
-    public String calendarDay(){
+    public String occupationDay(){
+        return gen.randomNumberFromRange(1,28);
+    }
+    public String expirationDay(){
         return gen.randomNumberFromRange(1,28);
     }
     public String number(){

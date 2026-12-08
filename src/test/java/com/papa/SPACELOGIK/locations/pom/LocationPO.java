@@ -87,6 +87,7 @@ public class LocationPO {
     }
     public void clickExpirationCalendarOption(String day){
         actions.click(CALENDAR_EXPIRATION_OPTION(day));
+
     }
     public void clickOpenOccupationCalendar(){
         actions.click(CALENDAR_OCCUPATION_OPEN);

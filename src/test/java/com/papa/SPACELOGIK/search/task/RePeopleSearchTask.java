@@ -7,6 +7,5 @@ public class RePeopleSearchTask {
 
     public void search(String text){
         po.inputSearch(text);
-        po.hoverInputSearch();
     }
 }

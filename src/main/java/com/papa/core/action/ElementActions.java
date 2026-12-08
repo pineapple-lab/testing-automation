@@ -41,7 +41,13 @@ public class ElementActions {
     // ---------- Elementos ----------
     @Step("Hacer click en el elemento:'{selector}'")
     public void click(String selector){
-        getPage().locator(selector).click();
+        Locator loc = getPage().locator(selector);
+        int n = loc.count();
+        if (n > 1) {
+            System.out.println("MULTIPLE (" + n + ") para " + selector);
+            loc.all().forEach(l -> System.out.println("  ts=" + l.getAttribute("data-timestamp")));
+        }
+        loc.click();
     }
     @Step("Escribir '{text}' en el elemento: '{selector}'")
     public void type(String selector, String text){
@@ -110,7 +116,7 @@ public class ElementActions {
     @Step("Escribir tecla a tecla '{text}' en el elemento: '{selector}'")
     public void typeSlowly(String selector, String text) {
         getPage().locator(selector).pressSequentially(text,
-                new Locator.PressSequentiallyOptions().setDelay(80));
+                new Locator.PressSequentiallyOptions().setDelay(70));
     }
     @Step("Hacer click (forzado) en el elemento:'{selector}'")
     public void clickForce(String selector){

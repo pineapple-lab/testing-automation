@@ -21,6 +21,7 @@ public class LocationTest extends BaseTest {
         errors.runSafely(()->{
             authTask.enterSystem(URL);
             authTask.fillFormLoginAndEnter(authData.emailGuruTransaction, authData.password);
+            search.search("GlobalEnterprises");
             client.goInternalClientView();
             for (int i = 1; i<=quantityCreate; i++) {
                 LocationData locationData = LocationData.random(data).build();

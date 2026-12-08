@@ -29,7 +29,7 @@ public class LocationTask {
         poLocation.clickOpenExpirationCalendar();
         poLocation.waitCalendarExpirationDay(data.getExpirationDate());
         poLocation.clickExpirationCalendarOption(data.getExpirationDate());
-        poLocation.waitTimeOut(2);
+        poLocation.waitTimeOut(6);
         poLocation.clickOpenOccupationCalendar();
         poLocation.waitCalendarOccupationDay(data.getOccupationDate());
         poLocation.clickOccupationCalendarOption(data.getOccupationDate());

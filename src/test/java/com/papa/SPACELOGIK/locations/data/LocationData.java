@@ -10,7 +10,7 @@ import lombok.Getter;
 public class LocationData {
     private static SpacelogikDataGenerator data = new SpacelogikDataGenerator();
     public final String address = "Dallas North Tollway, Dallas, TX, USA";
-    private String companyName;
+    private String locationName;
     private String image;
     private String rsf;
     private String atOccupancy;
@@ -26,7 +26,7 @@ public class LocationData {
     }
     public static LocationData.LocationDataBuilder random(SpacelogikDataGenerator data) {
         return LocationData.builder()
-                .companyName(data.companyName())
+                .locationName(data.companyName())
                 .rsf(data.rsf())
                 .atOccupancy(data.atOccupancy())
                 .annualIncreases(data.number())

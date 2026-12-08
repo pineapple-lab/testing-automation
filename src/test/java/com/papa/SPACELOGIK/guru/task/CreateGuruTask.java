@@ -2,12 +2,14 @@ package com.papa.SPACELOGIK.guru.task;
 
 import com.papa.SPACELOGIK.guru.data.CreateGuruData;
 import com.papa.SPACELOGIK.guru.pom.CreateGuruPO;
+import com.papa.core.verification.CustomAssertions;
 
 import java.util.List;
 import java.util.Objects;
 
 public class CreateGuruTask {
     CreateGuruPO po = new CreateGuruPO();
+    CustomAssertions assertion = new CustomAssertions();
     public void goNewGuruForm(){
         po.clickButtonNewGuru();
     }
@@ -69,5 +71,10 @@ public class CreateGuruTask {
             po.clickButtonContinueAndSave();
         }
     }
-
+    public void assertionModal(List <String> modalText, String expectedText){
+        assertion.assertTextExistsInList(modalText, expectedText);
+    }
+    public void assertionSkillGuruInBoard(String skillInList, String expectedSkill){
+        assertion.assertTextEquals(skillInList,expectedSkill);
+    }
 }

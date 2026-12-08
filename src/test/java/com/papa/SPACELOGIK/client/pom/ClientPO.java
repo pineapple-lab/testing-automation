@@ -32,7 +32,11 @@ public class ClientPO {
     private final static String INPUT_PHONE = "//label[text()='Phone*']/..//input";
     private final static String INPUT_ADRESS = "input[placeholder='Address']";
     private final static String CARD_CLIENT = ".represented-tenants-cards-grid-container > div:nth-of-type(1)";
-
+    private static String CARD_CLIENT_COMPANYNAME(String companyName){
+        return "//h2[text()='"+companyName+"']";
+    }
+    private static final String TAB_DRAFT = "//button[text()='Draft']";
+    private static final String TAB_ARCHIVED = "//button[text()='Archived']";
     public void clickButtonNewClient(){
         action.click(BUTTON_NEW_CLIENT);
     }
@@ -109,4 +113,15 @@ public class ClientPO {
     public void waitTimeOut(int time){
         wait.waitSeconds(time);
     }
+    public String selectCompanyName(String companyName){
+        return action.getText(CARD_CLIENT_COMPANYNAME(companyName));
+    }
+    public void clickTabDraft(){
+        action.click(TAB_DRAFT);
+    }
+    public void clickTabArchived(){
+        action.click(TAB_ARCHIVED);
+    }
 }
+
+

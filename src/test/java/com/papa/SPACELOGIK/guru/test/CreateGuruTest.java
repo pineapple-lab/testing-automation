@@ -21,12 +21,12 @@ public class CreateGuruTest extends BaseTest {
             authTask.fillFormLoginAndEnter(authData.emailReCompanie, authData.password);
             for (int i = 1; i<=quantityCreate; i++) {
                 CreateGuruData guru = CreateGuruData.random(data).build();
-                console.printEmail(guru.getEmail());
+                console.print("Email", guru.getEmail());
                 createTask.createNewGuru(guru, guru.getImage());
-                assertion.assertTextExistsInList(createTask.getTextModalSuccess(), CreateGuruData.TEXT_SUCCESS_MODAL);
+                createTask.assertionModal(createTask.getTextModalSuccess(), CreateGuruData.TEXT_SUCCESS_MODAL);
                 createTask.acceptSuccessModal();
-                search.searchCreateGuru(guru.getEmail());
-                assertion.assertTextEquals(createTask.getGuruSkill(guru.getEmail()),CreateGuruData.skillTransaction);
+                search.search(guru.getEmail());
+                createTask.assertionSkillGuruInBoard(createTask.getGuruSkill(guru.getEmail()),CreateGuruData.skillTransaction);
                 console.printProgress("Progress",i, quantityCreate);
             }
         });
@@ -41,12 +41,12 @@ public class CreateGuruTest extends BaseTest {
             authTask.fillFormLoginAndEnter(authData.emailReCompanie, authData.password);
             for (int i = 1; i<=quantityCreate; i++) {
                 CreateGuruData guru = CreateGuruData.random(data).skill("Construction guru ").build();
-                console.printEmail(guru.getEmail());
+                console.print("Email", guru.getEmail());
                 createTask.createNewGuru(guru, guru.getImage());
-                assertion.assertTextExistsInList(createTask.getTextModalSuccess(), CreateGuruData.TEXT_SUCCESS_MODAL);
+                createTask.assertionModal(createTask.getTextModalSuccess(), CreateGuruData.TEXT_SUCCESS_MODAL);
                 createTask.acceptSuccessModal();
-                search.searchCreateGuru(guru.getEmail());
-                assertion.assertTextEquals(createTask.getGuruSkill(guru.getEmail()), CreateGuruData.skillConstruction);
+                search.search(guru.getEmail());
+                createTask.assertionSkillGuruInBoard(createTask.getGuruSkill(guru.getEmail()), CreateGuruData.skillConstruction);
                 console.printProgress("Progress",i, quantityCreate);
             }
         });
@@ -61,12 +61,12 @@ public class CreateGuruTest extends BaseTest {
             authTask.fillFormLoginAndEnter(authData.emailReCompanie, authData.password);
             for (int i = 1; i<=quantityCreate; i++) {
                 CreateGuruData guru = CreateGuruData.random(data).skill("Workplace guru ").build();
-                console.printEmail(guru.getEmail());
+                console.print("Email", guru.getEmail());
                 createTask.createNewGuru(guru, guru.getImage());
-                assertion.assertTextExistsInList(createTask.getTextModalSuccess(), CreateGuruData.TEXT_SUCCESS_MODAL);
+                createTask.assertionModal(createTask.getTextModalSuccess(), CreateGuruData.TEXT_SUCCESS_MODAL);
                 createTask.acceptSuccessModal();
-                search.searchCreateGuru(guru.getEmail());
-                assertion.assertTextEquals(createTask.getGuruSkill(guru.getEmail()), CreateGuruData.skillWorkplace);
+                search.search(guru.getEmail());
+                createTask.assertionSkillGuruInBoard(createTask.getGuruSkill(guru.getEmail()), CreateGuruData.skillWorkplace);
                 console.printProgress("Progress",i, quantityCreate);
             }
         });
@@ -81,12 +81,12 @@ public class CreateGuruTest extends BaseTest {
             authTask.fillFormLoginAndEnter(authData.emailReCompanie, authData.password);
             for (int i = 1; i<=quantityCreate; i++) {
                 CreateGuruData guru = CreateGuruData.random(data).skill("Assistant").build();
-                console.printEmail(guru.getEmail());
+                console.print("Email", guru.getEmail());
                 createTask.createNewGuru(guru, guru.getImage());
-                assertion.assertTextExistsInList(createTask.getTextModalSuccess(), CreateGuruData.TEXT_SUCCESS_MODAL);
+                createTask.assertionModal(createTask.getTextModalSuccess(), CreateGuruData.TEXT_SUCCESS_MODAL);
                 createTask.acceptSuccessModal();
-                search.searchCreateGuru(guru.getEmail());
-                assertion.assertTextEquals(createTask.getGuruSkill(guru.getEmail()), CreateGuruData.skillAssistant);
+                search.search(guru.getEmail());
+                createTask.assertionSkillGuruInBoard(createTask.getGuruSkill(guru.getEmail()), CreateGuruData.skillAssistant);
                 console.printProgress("Progress",i, quantityCreate);
             }
         });

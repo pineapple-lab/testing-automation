@@ -8,7 +8,7 @@ public class LocationPO {
     ElementActions actions = new ElementActions();
     WaitActions wait = new WaitActions();
     KeyboardActions kb = new KeyboardActions();
-    private final static String BUTTON_NEW_LOCATION = "//button[text()='New location']";
+    private final static String BUTTON_NEW_LOCATION = "//button[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'new location')]";
     private final static String INPUT_NAME_LOCATION = "input[placeholder = 'Name this location']";
     private final static String RADIOBUTTON_REPLACE = ".selected-lease-option";
     private final static String RADIOBUTTON_NEW = "//p[text()='New company lease or location']/../..2";
@@ -43,7 +43,9 @@ public class LocationPO {
     private final static String INPUT_ANNUALINCREASES = "//h3[contains(.,'Annual')]/../following-sibling::div/input[@id='inputNumber']";
     private final static String INPUT_DISCOUNTRATE = "//h3[contains(.,'Discount')]/../following-sibling::div/input[@id='inputNumber']";
     private final static String BUTTON_SAVE_LOCATION = "//button[text()='Save location ']";
-
+    private static String CARD_LOCATION_NAMELOCATION (String locationName){
+      return "//h2[text()='"+locationName+"']";
+    }
     public void clickNewLocationButton(){
         actions.click(BUTTON_NEW_LOCATION);
     }
@@ -145,6 +147,9 @@ public class LocationPO {
     }
     public void waitCalendarExpirationDay(String day){
         wait.waitForEnabled(CALENDAR_EXPIRATION_OPTION(day));
+    }
+    public String selectLocationName(String locationName){
+        return actions.getText(CARD_LOCATION_NAMELOCATION(locationName));
     }
 }
 

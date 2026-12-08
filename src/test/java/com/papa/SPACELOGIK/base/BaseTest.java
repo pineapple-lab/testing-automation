@@ -21,7 +21,6 @@ public class BaseTest {
     protected AuthData authData;
     protected AuthTask authTask;
     protected ManageErrors errors;
-    protected CustomAssertions assertion;
     protected SpacelogikDataGenerator data;
     protected ToastTask toast;
     @BeforeEach
@@ -34,7 +33,6 @@ public class BaseTest {
         authData = new AuthData();
         authTask = new AuthTask();
         errors = new ManageErrors();
-        assertion = new CustomAssertions();
         console.messageStartTest(testInfo.getDisplayName());
         toast = new ToastTask();
         long seed = Long.getLong("seed", System.currentTimeMillis());

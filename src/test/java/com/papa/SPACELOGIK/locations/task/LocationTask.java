@@ -1,19 +1,20 @@
 package com.papa.SPACELOGIK.locations.task;
 
-import com.papa.SPACELOGIK.client.pom.ClientPO;
+
 import com.papa.SPACELOGIK.guru.task.AssignGuruTask;
 import com.papa.SPACELOGIK.locations.data.LocationData;
 import com.papa.SPACELOGIK.locations.pom.LocationPO;
-import com.papa.SPACELOGIK.uploadPhoto.task.UploadPhotoTask;
+import com.papa.core.verification.CustomAssertions;
 
 public class LocationTask {
     LocationPO poLocation = new LocationPO();
     AssignGuruTask  taskAssignGuru = new AssignGuruTask();
+    CustomAssertions assertions = new CustomAssertions();
     public void goNewLocationForm(){
         poLocation.clickNewLocationButton();
     }
     public void fillFormLocationStep1(LocationData data){
-        poLocation.inputNameLocation(data.getCompanyName());
+        poLocation.inputNameLocation(data.getLocationName());
         poLocation.clickSelectMapCenter();
         poLocation.clickMapCenterOption();
         poLocation.clickSelectFrom();
@@ -52,6 +53,9 @@ public class LocationTask {
         poLocation.clickContinue();
         taskAssignGuru.assignAllGuruRol();
         poLocation.clickSaveLocation();
+    }
+    public void assertionAvailableNewLocationCard(String locationName, LocationData location){
+        assertions.assertTextEquals(poLocation.selectLocationName(locationName), locationName);
     }
 
 }

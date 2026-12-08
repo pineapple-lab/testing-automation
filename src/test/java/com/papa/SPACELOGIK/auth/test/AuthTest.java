@@ -13,8 +13,6 @@ public class AuthTest extends BaseTest {
     ManageErrors run = new ManageErrors();
     AuthData data = new AuthData();
     AuthTask task = new AuthTask();
-    CustomAssertions assertion = new CustomAssertions();
-
     @DisplayName("Login sucess test_001")
     @Test
     @Tag("regresion")
@@ -22,7 +20,7 @@ public class AuthTest extends BaseTest {
         run.runSafely(()->{
         task.enterSystem(URL);
         task.fillFormLoginAndEnter(data.emailReCompanie, data.password);
-        assertion.assertPageUrl("https://spacelogic-development.web.app/tenant-people");
+        task.assertionPageLink("https://spacelogic-development.web.app/tenant-people");
         });
     }
 }

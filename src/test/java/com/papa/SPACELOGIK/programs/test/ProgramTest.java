@@ -37,7 +37,7 @@ public class ProgramTest extends BaseTest {
                 ProgramData programData = ProgramData.random(data).build();
                 console.print("Program name", programData.getProgramName());
                 program.createProgram(programData);
-                //program.assertionToast(toast.getToastText(), programData.getTOAST_TEXT_SUCCESS());
+                program.assertionToast(toast.getToastText(), programData.getTOAST_TEXT_SUCCESS());
                 navbar.clickNavBarButton("Programs");
                 search.search(programData.getProgramName());
                 program.assertionAvaiableNewProgram(programData.getProgramName(), programData);

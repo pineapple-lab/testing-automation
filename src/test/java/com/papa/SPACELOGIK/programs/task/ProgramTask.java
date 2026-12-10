@@ -49,7 +49,6 @@ public class ProgramTask {
         setupProgram(program);
         createRoom(program);
         poProgram.clickCreateProgram();
-        poProgram.waitForTimeOut(8);
     }
     public void assertionAvaiableNewProgram(String programName, ProgramData program){
         assertion.assertTextEquals(poProgram.selectProgramName(programName), program.getProgramName());

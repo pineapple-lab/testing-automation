@@ -15,15 +15,11 @@ public class ClientPO {
     private final static String BUTTON_CREATE_CLIENT = "//button[text()='Create client']";
     private final static String INPUT_COMPANYNAME = "input[placeholder='Company name']";
     private final static String SELECT_INDUSTRY = "//div[text()='Select']";
-    private static String SELECT_INDUSTRY_OPTION (String industry){
-        return "//p[text()='"+industry+"']/..";
-    }
+    private static String SELECT_INDUSTRY_OPTION (String industry){return "//p[text()='"+industry+"']/..";}
     private final static String INPUT_NAME = "input[placeholder='Enter tenant name']";
     private final static String INPUT_LAST_NAME = "input[placeholder='Enter tenant last name']";
     private final static String SELECT_SALUTATION = "//div[text()='Mr.']/..";
-    private static String SELECT_SALUTATION_OPTION (String salutation){
-        return "//p[text()='"+salutation+"']/..";
-    }
+    private static String SELECT_SALUTATION_OPTION (String salutation){return "//p[text()='"+salutation+"']/..";}
     private final static String INPUT_TITLE = "input[placeholder='Eg. Director']";
     private final static String INPUT_EMAIL = "input[placeholder='name@example.com']";
     private final static String INPUT_PASSWORD = "input[placeholder='Enter your password']";
@@ -31,12 +27,11 @@ public class ClientPO {
     private final static String INPUT_MOBILE = "//label[text()='Mobile*']/..//input";
     private final static String INPUT_PHONE = "//label[text()='Phone*']/..//input";
     private final static String INPUT_ADRESS = "input[placeholder='Address']";
-    private final static String CARD_CLIENT = ".represented-tenants-cards-grid-container > div:nth-of-type(1)";
-    private static String CARD_CLIENT_COMPANYNAME(String companyName){
-        return "//h2[text()='"+companyName+"']";
-    }
+    private static String CARD_CLIENT(String client){return "//h2[text()='"+client+"']/../..";}
+    private static String CARD_CLIENT_COMPANYNAME(String companyName){return "//h2[text()='"+companyName+"']";}
     private static final String TAB_DRAFT = "//button[text()='Draft']";
     private static final String TAB_ARCHIVED = "//button[text()='Archived']";
+
     public void clickButtonNewClient(){
         action.click(BUTTON_NEW_CLIENT);
     }
@@ -104,11 +99,11 @@ public class ClientPO {
     public void pressSpace(){
         kb.press("Space");
     }
-    public void clickCardClient(){
-        action.click(CARD_CLIENT);
+    public void clickCardClient(String client){
+        action.click(CARD_CLIENT(client));
     }
-    public void waitClientCard(){
-        wait.waitForEnabled(CARD_CLIENT);
+    public void waitClientCard(String client){
+        wait.waitForEnabled(CARD_CLIENT(client));
     }
     public void waitTimeOut(int time){
         wait.waitSeconds(time);

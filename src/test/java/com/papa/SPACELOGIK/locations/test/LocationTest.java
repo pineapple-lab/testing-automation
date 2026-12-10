@@ -18,11 +18,12 @@ public class LocationTest extends BaseTest {
     @Tag("regresion")
     public void testCreateFullLocationSuccess(){
         int quantityCreate = 2;
+        String clientName = "GlobalEnterprises";
         errors.runSafely(()->{
             authTask.enterSystem(URL);
             authTask.fillFormLoginAndEnter(authData.emailGuruTransaction, authData.password);
-            search.search("GlobalEnterprises");
-            client.goInternalClientView();
+            search.search(clientName);
+            client.goInternalClientView(clientName);
             for (int i = 1; i<=quantityCreate; i++) {
                 LocationData locationData = LocationData.random(data).build();
                 location.createLocation(locationData);

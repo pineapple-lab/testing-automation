@@ -11,9 +11,9 @@ public class ClientTask {
     CustomAssertions assertion = new CustomAssertions();
     UploadPhotoTask taskPhoto = new UploadPhotoTask();
     LocationTask taskLocation = new LocationTask();
-    public void goInternalClientView(){
-        po.waitTimeOut(3);
-        po.clickCardClient();
+    public void goInternalClientView(String client){
+        po.waitTimeOut(5);
+        po.clickCardClient(client);
     }
     public void goDraftTab(){
         po.clickTabDraft();

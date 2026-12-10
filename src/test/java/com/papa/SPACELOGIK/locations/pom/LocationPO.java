@@ -46,6 +46,7 @@ public class LocationPO {
     private static String CARD_LOCATION_NAMELOCATION (String locationName){
       return "//h2[text()='"+locationName+"']";
     }
+    private final static String CARD_LOCATION(String locationName){return "//h2[text()='"+locationName+"']/../../..";}
     public void clickNewLocationButton(){
         actions.click(BUTTON_NEW_LOCATION);
     }
@@ -151,6 +152,9 @@ public class LocationPO {
     }
     public String selectLocationName(String locationName){
         return actions.getText(CARD_LOCATION_NAMELOCATION(locationName));
+    }
+    public void clickCardLocation(String locationName){
+        actions.click(CARD_LOCATION(locationName));
     }
 }
 

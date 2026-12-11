@@ -1,6 +1,5 @@
 package com.papa.core.action;
 
-import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.papa.core.browser.instance.PlaywrightManager;
 
@@ -9,13 +8,13 @@ public class KeyboardActions {
     private Page page() {
         return PlaywrightManager.getPage();
     }
-    public void press(String key) {
+    public void pressKey(String key) {
         page().keyboard().press(key);
     }
-    public void type(String text) {
+    public void typeText(String text) {
         page().keyboard().type(text);
     }
-    public void type(String text, double delayMs) {
+    public void typeDelay(String text, double delayMs) {
         page().keyboard().type(text, new com.microsoft.playwright.Keyboard.TypeOptions().setDelay(delayMs));
     }
     public void insertText(String text) {
@@ -23,10 +22,10 @@ public class KeyboardActions {
     }
     public void hold(String key)    { page().keyboard().down(key); }
     public void release(String key) { page().keyboard().up(key); }
-    public void press(Locator locator, String key) {
-        locator.press(key);
+    public void pressKeySelector(String selector, String key) {
+       page().locator(selector).press(key);
     }
-    public void type(Locator locator, String text) {
-        locator.pressSequentially(text);
+    public void typeTextSequentialy(String selector, String text) {
+        page().locator(selector).pressSequentially(text);
     }
 }

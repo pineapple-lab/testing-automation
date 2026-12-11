@@ -40,7 +40,7 @@ public class ClientData {
         String name = data.firstName();
         String lastName = data.lastName();
         return ClientData.builder()
-                .companyName(data.companyName())
+                .companyName(data.companyName()+System.currentTimeMillis())
                 .salutation(data.salutation())
                 .industry(data.industry())
                 .name(name)

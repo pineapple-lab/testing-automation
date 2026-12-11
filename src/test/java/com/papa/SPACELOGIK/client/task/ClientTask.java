@@ -28,7 +28,7 @@ public class ClientTask {
         po.clickOptionIndustry(client.getIndustry());
         taskPhoto.uploadImage(pathAsset);
     }
-    public void fillStep2FormCreateCorporateAccount(ClientData client, String password, String adress){
+    public void fillStep2FormCreateCorporateAccount(ClientData client, String password){
         po.inputNameClient(client.getName());
         po.inputLnameClient(client.getLastName());
         po.clickSelectSalutation();
@@ -39,7 +39,7 @@ public class ClientTask {
         po.inputConfirmPassword(password);
         po.inputMobile(client.getMobile());
         po.inputPhone(client.getPhone());
-        po.inputAdress(adress);
+        po.inputAdress(client.address);
         po.pressDownArrow();
         po.pressEnter();
     }
@@ -48,16 +48,16 @@ public class ClientTask {
         po.clickButtonContinue();
         fillStep1FormCreateCorporateAccount(client, pathAsset);
         po.clickButtonContinue();
-        fillStep2FormCreateCorporateAccount(client, password, address);
+        fillStep2FormCreateCorporateAccount(client, password);
         po.clickButtonContinueAndSave();
         po.clickButtonCreateClient();
     }
-    public void createClientAndLocation(ClientData client, LocationData location, String pathAsset, String password, String address)
+    public void createClientAndLocation(ClientData client, LocationData location, String pathAsset, String password)
     {   goCorporateAccountCreateForm();
         po.clickButtonContinue();
         fillStep1FormCreateCorporateAccount(client, pathAsset);
         po.clickButtonContinue();
-        fillStep2FormCreateCorporateAccount(client, password, address);
+        fillStep2FormCreateCorporateAccount(client, password);
         po.clickButtonContinueAndSave();
         taskLocation.createLocation(location);
         po.clickButtonCreateClient();

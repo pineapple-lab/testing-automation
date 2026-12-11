@@ -133,16 +133,16 @@ public class LocationPO {
         wait.waitSeconds(time);
     }
     public void pressDownArrow(){
-        kb.press("ArrowDown");
+        kb.pressKey("ArrowDown");
     }
     public void pressEnter(){
-        kb.press("Enter");
+        kb.pressKey("Enter");
     }
     public void pressSpace(){
-        kb.press("Space");
+        kb.pressKey("Space");
     }
     public void pressTab(){
-        kb.press("Tab");
+        kb.pressKey("Tab");
     }
     public void waitCalendarOccupationDay(String day){
         wait.waitForEnabled(CALENDAR_OCCUPATION_OPTION(day));

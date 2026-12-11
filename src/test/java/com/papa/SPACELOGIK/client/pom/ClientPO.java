@@ -26,7 +26,7 @@ public class ClientPO {
     private final static String INPUT_CONFIRM_PASSWORD = "input[placeholder='Confirm your password']";
     private final static String INPUT_MOBILE = "//label[text()='Mobile*']/..//input";
     private final static String INPUT_PHONE = "//label[text()='Phone*']/..//input";
-    private final static String INPUT_ADRESS = "input[placeholder='Address']";
+    private final static String INPUT_ADRESS = "//input[@placeholder='Address']";
     private static String CARD_CLIENT(String client){return "//h2[text()='"+client+"']/../..";}
     private static String CARD_CLIENT_COMPANYNAME(String companyName){return "//h2[text()='"+companyName+"']";}
     private static final String TAB_DRAFT = "//button[text()='Draft']";
@@ -41,7 +41,6 @@ public class ClientPO {
     public void clickButtonContinue(){
         action.click(BUTTON_CONTINUE);
     }
-
     public void inputCompanyName(String companyName){
         action.type(INPUT_COMPANYNAME, companyName);
     }
@@ -82,7 +81,11 @@ public class ClientPO {
         action.type(INPUT_PHONE, phone);
     }
     public void inputAdress(String adress){
+        wait.waitForFunction("window.google && window.google.maps && window.google.maps.places");
         action.typeSlowly(INPUT_ADRESS, adress);
+    }
+    public void focusAdressInput(){
+        action.focus(INPUT_ADRESS);
     }
     public void clickButtonContinueAndSave(){
         action.click(BUTTON_SAVE_AND_CONTINUE);
@@ -91,13 +94,13 @@ public class ClientPO {
         action.click(BUTTON_CREATE_CLIENT);
     }
     public void pressDownArrow(){
-        kb.press("ArrowDown");
+        kb.pressKey("ArrowDown");
     }
     public void pressEnter(){
-        kb.press("Enter");
+        kb.pressKey("Enter");
     }
     public void pressSpace(){
-        kb.press("Space");
+        kb.pressKey("Space");
     }
     public void clickCardClient(String client){
         action.click(CARD_CLIENT(client));

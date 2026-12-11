@@ -26,7 +26,7 @@ public class LocationData {
     }
     public static LocationData.LocationDataBuilder random(SpacelogikDataGenerator data) {
         return LocationData.builder()
-                .locationName(data.companyName())
+                .locationName(data.companyName()+System.currentTimeMillis())
                 .rsf(data.rsf())
                 .atOccupancy(data.atOccupancy())
                 .annualIncreases(data.number())

@@ -31,7 +31,7 @@ public class ClientPO {
     private static String CARD_CLIENT_COMPANYNAME(String companyName){return "//h2[text()='"+companyName+"']";}
     private static final String TAB_DRAFT = "//button[text()='Draft']";
     private static final String TAB_ARCHIVED = "//button[text()='Archived']";
-
+    private static final String BUTTON_MENU_CLIENTS = "//button[text()='Clients']";
     public void clickButtonNewClient(){
         action.click(BUTTON_NEW_CLIENT);
     }
@@ -81,7 +81,6 @@ public class ClientPO {
         action.type(INPUT_PHONE, phone);
     }
     public void inputAdress(String adress){
-        wait.waitForFunction("window.google && window.google.maps && window.google.maps.places");
         action.typeSlowly(INPUT_ADRESS, adress);
     }
     public void focusAdressInput(){
@@ -117,8 +116,14 @@ public class ClientPO {
     public void clickTabDraft(){
         action.click(TAB_DRAFT);
     }
+    public void clickClientsMenu(){
+        action.click(BUTTON_MENU_CLIENTS);
+    }
     public void clickTabArchived(){
         action.click(TAB_ARCHIVED);
+    }
+    public void waitGoogleFunction(){
+        wait.waitForFunction("window.google && window.google.maps && window.google.maps.places");
     }
 }
 

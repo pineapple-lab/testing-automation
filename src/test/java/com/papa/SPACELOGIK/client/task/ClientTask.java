@@ -18,6 +18,9 @@ public class ClientTask {
     public void goDraftTab(){
         po.clickTabDraft();
     }
+    public void goClientsView(){
+        po.clickClientsMenu();
+    }
     public void goCorporateAccountCreateForm(){
         po.clickButtonNewClient();
         po.clickCorporateAccount();
@@ -37,6 +40,7 @@ public class ClientTask {
         po.inputEmail(client.getEmail());
         po.inputPassword(password);
         po.inputConfirmPassword(password);
+        po.waitGoogleFunction();
         po.inputMobile(client.getMobile());
         po.inputPhone(client.getPhone());
         po.inputAdress(client.address);

@@ -38,7 +38,7 @@ public class ClientTest extends BaseTest {
     @Test
     @Tag("regresion")
     public void testCreateFullClientSuccess(){
-        int quantityCreate = 1;
+        int quantityCreate = 2;
         errors.runSafely(()->{
             authTask.enterSystem(URL);
             authTask.fillFormLoginAndEnter(authData.emailGuruTransaction, authData.password);
@@ -48,6 +48,9 @@ public class ClientTest extends BaseTest {
                 console.print("Email", client.getEmail());
                 console.print("Company name", client.getCompanyName());
                 console.print("Location name", location.getLocationName());
+                if (i>=2){
+                    clientTask.goClientsView();
+                }
                 clientTask.createClientAndLocation(client, location, client.getImage(), client.password);
                 search.search(client.getCompanyName());
                 clientTask.assertionAvaiableNewClientCard(client.getCompanyName(), client);
